@@ -1,15 +1,21 @@
-# import home as a
-# from flask import Flask
+import budget as a
+from flask import Flask, render_template, request
 
-# main = a.budget(0)
+main = a.budget(0)
 
-# app = Flask(__name__)
+app = Flask(__name__)
 
-# @app.route('/')
-# def index():
-#     return "Hello, World"
+@app.route('/', methods=['GET', 'POST'])
 
-# app.run(debug=True)
+def index():
+    if request.method == 'POST':
+        expense_type = request.form.get("etype")
+        quantity = request.form.get("quantity")
+        
+    return render_template('index.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
 
 
 
