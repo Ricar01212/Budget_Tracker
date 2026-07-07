@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type= "text/css" href="{{ url_for('static',filename='styles/style.css') }}">
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
+</head> 
+<body>
+    <div class="page">
+    <div class="sidebar"> <a href="/"> go to home </a> </div>
+    <div class="table"> 
+        <table> 
+            <tr> 
+                <th> Expense Type </th>
+                <th> Quantity </th>
+                <th> Actions </th>
+            </tr>
+            {% for item in data %}
+            <tr>
+                <td> {{ item.getEtype() }}</td> 
+                <td> {{ item.getQuantity() }} </td> 
+                <td> <form action="{{ url_for('deleteRow', item_id = item.getId()) }}" method="POST"> 
+                    <button type="submit"> remove </button>
+                </form> </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    </div>
+</body>

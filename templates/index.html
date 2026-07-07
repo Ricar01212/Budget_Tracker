@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" type= "text/css" href="{{ url_for('static',filename='styles/style.css') }}">
     <style>
         table, th, td {
             border: 1px solid black;
@@ -13,26 +13,23 @@
     </style>
 </head> 
 <body>
-    <div class = "top"> <div><h1> Budget </h1></div> <div><h2> (Money Quantity)</h2> </div> 
-    </div>
+    <div class="page">
+    <div class = "sidebar"> <a href="/table"> go to table </a> </div>
     
-    <div class="container">
-    <div class= "body">
-        <div><input> expense type </div> 
-        <div> <input> how much </div>
-    </div>
+    <div class = "container"> <div><h1> Balance </h1></div> <div><h2> {{ Amount }}</h2> </div> 
+    
+    <form method="POST">
+    <div class= "content">
+        <div>
+        <input name="etype" type="text"> Expense Tpe 
+        </div>
+        <div>
+        <input name="amount" type="number" min=0> Amount
+        </div>
+        <button type="submit"> Add </button>
+</div>
+    </form>
 
-    <div class="table"> 
-        <table> 
-            <tr> 
-                <th> Expense Type </th>
-                <th> Quantity </th>
-            </tr>
-            <tr>
-                <td> AA</td>
-                <td> BB </td>
-            </tr>
-        </table>
     </div>
     </div>
 </body>
