@@ -4,8 +4,6 @@ class budget:
         self.income = income
         self.expenses = expenses
         
-
-
     def addbalance(self, balance):
         self.balance += balance
 
@@ -23,6 +21,9 @@ class budget:
     
     def getexpenses(self):
         return self.expenses
+    
+    def removeBalance(self, balance):
+        self.balance -= balance
     
 
 

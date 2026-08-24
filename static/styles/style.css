@@ -18,6 +18,7 @@ body{
     align-items: center;
     justify-content: flex-start;
     padding-top: 5rem;
+    gap: 2rem;
     
 
 }
@@ -34,7 +35,7 @@ body{
     gap: 1rem;
     align-items:center;
     justify-content: flex-start;
-    height: 50rem;
+    height: 30rem;
     
 }
 
@@ -46,4 +47,36 @@ body{
     justify-content: center;
     padding-top: 10rem;
     table-layout: fixed;
+}
+
+.containerInMore {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-left: 2rem;
+}
+
+.contentInMore {
+    display: flex; 
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex:1;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.alreadyHaveAccount {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 2rem;
+    
+    
+
 }

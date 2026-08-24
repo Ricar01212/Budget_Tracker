@@ -7,26 +7,26 @@
     <link rel="stylesheet" type= "text/css" href="{{ url_for('static',filename='styles/style.css') }}">
     <style>
         table, th, td {
-            border: 1px solid black;
+            border: 1px solid black; 
             border-collapse: collapse;
         }
     </style>
 </head> 
 <body>
     <div class="page">
-    <div class="sidebar"> <a href="/"> go to home </a> </div>
+    <div class = "sidebar"> <a href="/home"> go to home </a><a href="/table"> go to history </a> <a href="/analytics"> go to analytics </a> <a href="/more"> go to more</a></div>
     <div class="table"> 
         <table> 
             <tr> 
                 <th> Expense Type </th>
-                <th> Quantity </th>
+                <th> Amount </th>
                 <th> Actions </th>
             </tr>
             {% for item in data %}
             <tr>
-                <td> {{ item.getEtype() }}</td> 
-                <td> {{ item.getQuantity() }} </td> 
-                <td> <form action="{{ url_for('deleteRow', item_id = item.getId()) }}" method="POST"> 
+                <td> {{ item.type }}</td> 
+                <td> {{ item.amount }} </td> 
+                <td> <form action="{{ url_for('deleteRow', item_id = item.id, item_amount = item.amount) }}" method="POST"> 
                     <button type="submit"> remove </button>
                 </form> </td>
             </tr>
