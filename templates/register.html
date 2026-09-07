@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type= "text/css" href=" {{ url_for('static',filename='styles/style.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <div class="page"> 
+        <div class="centered"> 
+            <form method="POST"> 
+                <div>Username <input name="username"> </div> 
+                <div>Password <input name="password"> </div>
+
+                {% if error %}
+                <p style="color: red;"> {{ error }} </p>
+                {% endif %}
+
+                <div> <button type="submit"> Register </button></div>
+                <div class="alreadyHaveAccount"> <a href="/login"> Already have an accounnt </a> </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

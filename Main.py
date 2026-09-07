@@ -24,7 +24,7 @@ def register(): #register page
         if usernameExist(username):
             error = "This username already exist"
         else:
-            addUserIndb(username, password, 0)
+            addUserIndb(username, password)
             return redirect(url_for("login"))
 
     return render_template('register.html', methods = ['GET', 'POST'], error=error)
@@ -52,33 +52,47 @@ def login(): #login page
 def home():
 
     if request.method == 'POST':
-        expense_type = request.form.get("etype")
-        amount = request.form.get("amount")
+        action = request.form.get("action")
 
-        if not amount.isdigit():
+        if action == "expense":
+            expense_type = request.form.get("etype")
+            amount = request.form.get("expenseAmount")
+
+            if not amount:
+                return redirect(url_for("home"))
+            
+            addExpenseIndb(expense_type, float(amount), session["user_id"])
+
             return redirect(url_for("home"))
+
+        if action == "income":
+            income_type = request.form.get("itype")
+            amount = request.form.get("incomeAmount")
+            
+            if not amount:
+                return redirect(url_for("home"))
+                        
+            addIncomeIndb(income_type, float(amount), session["user_id"])
+            
+            return redirect(url_for("home")) 
+            
         
-        addExpenseIndb(expense_type, int(amount), session["user_id"])
+    return render_template('home.html', username=getUsername(session["user_id"]), Income=float(getIncomeAmount(session["user_id"])), Budget=float(getBudgetAmount(session["user_id"])), Balance=float(getBalance(session["user_id"])), Expense=float(getExpenseAmount(session["user_id"])), recent = getRecentExpenses(session["user_id"]))
 
-        addBalance(session["user_id"], int(amount))
-        return redirect(url_for("home"))
-        
-    return render_template('home.html', Amount=getUserBalance(session["user_id"]))
+@app.route('/history')
 
-@app.route('/table')
+def history():
+    return render_template('history.html', expenses=getExpensesIndb(session["user_id"]), incomes=getIncomeIndb(session["user_id"]))
 
-def table():
-    return render_template('table.html', data=getExpensesIndb(session["user_id"]))
+@app.route('/deleteRow/<item_id>/<action>', methods=['POST'])
 
-@app.route('/deleteRow/<item_id>/<item_amount>', methods=['POST'])
-
-def deleteRow(item_id, item_amount):
+def deleteRow(item_id, action):
     if request.method == 'POST':
-        removeExpenseIndb(item_id)
-        removeBalance(session["user_id"], float(item_amount))
-
-           
-    return redirect(url_for("table"))
+        if action == 'expense':
+            removeExpenseIndb(item_id)
+        if action == 'income':
+            removeIncomeIndb(item_id)
+    return redirect(url_for("history"))
 
 @app.route('/analytics')
 
